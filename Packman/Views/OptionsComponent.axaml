@@ -10,10 +10,32 @@
     <UserControl.Styles>
         <Style  Selector="CheckBox" >
             <Setter Property="HorizontalAlignment" Value="Center"></Setter>
+            <Setter Property="FontSize" Value="20"></Setter>
+            <Setter Property="FontWeight" Value="Bold"></Setter>
         </Style>
+        
+        <Style Selector="Button.exit-btn">
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="HorizontalAlignment" Value="Center"></Setter>
+            <Setter Property="Background" Value="Red"></Setter>
+            <Setter Property="FontSize" Value="20"></Setter>
+            <Setter Property="FontWeight" Value="Bold"></Setter>
+        </Style>
+        
+        <Style Selector="Label">
+            <Setter Property="HorizontalAlignment" Value="Center"></Setter>
+        </Style>
+
     </UserControl.Styles>
+    
+    
     <StackPanel>
         <CheckBox Content="Darkmode" IsChecked="{Binding SetDarkModeCommand}" />
-
+        <Label>Audio</Label>
+        <Slider MaxHeight="400"> </Slider>
+        <CheckBox></CheckBox>
+        <Button Click="Menu" Classes="exit-btn">  Go to Menu</Button>
     </StackPanel>
+    
+    
 </UserControl>

@@ -50,4 +50,10 @@ public partial class OptionsComponent : UserControl
     {
         throw new NotImplementedException();
     }
+
+    private void Menu(object? sender, RoutedEventArgs e)
+    {
+        (Application.Current.ApplicationLifetime as IClassicDesktopStyleApplicationLifetime)
+            .MainWindow.FindControl<ContentControl>("MainContent").Content = new MenuComponent();
+    }
 }

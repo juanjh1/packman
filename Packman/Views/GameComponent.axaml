@@ -11,20 +11,54 @@
             <Setter Property="Width" Value="400"></Setter>
             <Setter Property="Height" Value="400"></Setter>
             <Setter Property="Background" Value="White"></Setter>
+            
         </Style>
+        
+        <Style Selector="TextBox">
+            <Setter Property="BorderBrush" Value="Transparent"></Setter>
+            <Setter Property="FontSize" Value="20"></Setter>
+            <Setter Property="FontWeight" Value="Bold"></Setter>
+            <Setter Property="VerticalContentAlignment" Value="Center"></Setter>
+            
+        </Style>
+        <Style Selector="Label">
+            <Setter Property="VerticalContentAlignment" Value="Center"></Setter>
+            <Setter Property="FontSize" Value="20"></Setter>
+            <Setter Property="FontWeight" Value="Bold"></Setter>
+            <Setter Property="Margin" Value=" 30 0 0 0"></Setter>
+        </Style>
+        
+        <Style Selector="Button.exit-btn">
+            <Setter Property="Margin" Value="10 "></Setter>
+        </Style>
+        
     </UserControl.Styles>
+    
+    
+    
     <StackPanel>
+        
         <Grid
-            ColumnDefinitions="Auto, Auto ,Auto"
+            
+            ColumnDefinitions="Auto, Auto ,Auto,*,*"
             RowDefinitions="Auto,Auto">
             
-            <Label Grid.Column="0" Grid.Row="0">
+            <Button Grid.Column="0" Grid.Row="0" Classes="exit-btn">  Go to Menu</Button>
+            <Label Grid.Column="1" Grid.Row="0">
                 Score:
             </Label>
-            <TextBox Grid.Column="1" Grid.Row="0" Grid.ColumnSpan="2" IsReadOnly="True" ></TextBox>
+            
+            <TextBox  Grid.Column="2" Grid.Row="0"  IsReadOnly="True" >0</TextBox>
+            
+            <Label Grid.Column="3" Grid.Row="0">
+                Lives:
+            </Label>
+            
         </Grid>
+        
         <Canvas>
             <Rectangle Width="10" Height="100"></Rectangle>
         </Canvas>
+        
     </StackPanel>
 </UserControl>
