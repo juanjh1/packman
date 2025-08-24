@@ -24,5 +24,14 @@ build_property.EnableCodeStyleSeverity =
 [C:/Users/diazc/RiderProjects/Packman/Packman/App.axaml]
 build_metadata.AdditionalFiles.SourceItemGroup = AvaloniaXaml
 
+[C:/Users/diazc/RiderProjects/Packman/Packman/Views/GameComponent.axaml]
+build_metadata.AdditionalFiles.SourceItemGroup = AvaloniaXaml
+
 [C:/Users/diazc/RiderProjects/Packman/Packman/Views/MainWindow.axaml]
+build_metadata.AdditionalFiles.SourceItemGroup = AvaloniaXaml
+
+[C:/Users/diazc/RiderProjects/Packman/Packman/Views/MenuComponent.axaml]
+build_metadata.AdditionalFiles.SourceItemGroup = AvaloniaXaml
+
+[C:/Users/diazc/RiderProjects/Packman/Packman/Views/OptionsComponent.axaml]
 build_metadata.AdditionalFiles.SourceItemGroup = AvaloniaXaml

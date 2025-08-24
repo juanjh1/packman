@@ -72,3 +72,14 @@ C:\Users\diazc\RiderProjects\Packman\Packman\obj\Debug\net9.0\refint\Packman.dll
 C:\Users\diazc\RiderProjects\Packman\Packman\obj\Debug\net9.0\Packman.pdb
 C:\Users\diazc\RiderProjects\Packman\Packman\obj\Debug\net9.0\Packman.genruntimeconfig.cache
 C:\Users\diazc\RiderProjects\Packman\Packman\obj\Debug\net9.0\ref\Packman.dll
+C:\Users\diazc\RiderProjects\Packman\Packman\obj\Debug\net9.0\Packman.sourcelink.json
+C:\Users\diazc\RiderProjects\Packman\Packman\bin\Debug\net9.0\NAudio.dll
+C:\Users\diazc\RiderProjects\Packman\Packman\bin\Debug\net9.0\NAudio.Asio.dll
+C:\Users\diazc\RiderProjects\Packman\Packman\bin\Debug\net9.0\NAudio.Core.dll
+C:\Users\diazc\RiderProjects\Packman\Packman\bin\Debug\net9.0\NAudio.Midi.dll
+C:\Users\diazc\RiderProjects\Packman\Packman\bin\Debug\net9.0\NAudio.Wasapi.dll
+C:\Users\diazc\RiderProjects\Packman\Packman\bin\Debug\net9.0\NAudio.WinMM.dll
+C:\Users\diazc\RiderProjects\Packman\Packman\bin\Debug\net9.0\DynamicData.dll
+C:\Users\diazc\RiderProjects\Packman\Packman\bin\Debug\net9.0\ReactiveUI.dll
+C:\Users\diazc\RiderProjects\Packman\Packman\bin\Debug\net9.0\Splat.dll
+C:\Users\diazc\RiderProjects\Packman\Packman\bin\Debug\net9.0\System.Reactive.dll

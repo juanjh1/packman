@@ -1,0 +1,19 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="450"
+             x:Class="Packman.Views.OptionsComponent"
+             xmlns:vm="clr-namespace:Packman.ViewModels"
+             x:DataType="vm:DarkmodeViewModel"
+             >
+    <UserControl.Styles>
+        <Style  Selector="CheckBox" >
+            <Setter Property="HorizontalAlignment" Value="Center"></Setter>
+        </Style>
+    </UserControl.Styles>
+    <StackPanel>
+        <CheckBox Content="Darkmode" IsChecked="{Binding SetDarkModeCommand}" />
+
+    </StackPanel>
+</UserControl>
