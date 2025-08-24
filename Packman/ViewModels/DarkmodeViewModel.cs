@@ -2,6 +2,7 @@ namespace Packman.ViewModels;
 using ReactiveUI; 
 using System.Reactive;
 
+
 public class DarkmodeViewModel:  ReactiveObject
 {
     private bool _isDarkmodeOn;

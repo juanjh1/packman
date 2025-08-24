@@ -43,7 +43,7 @@
             ColumnDefinitions="Auto, Auto ,Auto,*,*"
             RowDefinitions="Auto,Auto">
             
-            <Button Grid.Column="0" Grid.Row="0" Classes="exit-btn">  Go to Menu</Button>
+            <Button Grid.Column="0" Grid.Row="0" Classes="exit-btn" Click="GoToMenu">Go to Menu</Button>
             <Label Grid.Column="1" Grid.Row="0">
                 Score:
             </Label>
@@ -56,7 +56,7 @@
             
         </Grid>
         
-        <Canvas>
+        <Canvas KeyDown="InputElement_OnKeyDown" Focusable="True" x:Name="GameCanvas">
             <Rectangle Width="10" Height="100"></Rectangle>
         </Canvas>
         
