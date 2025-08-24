@@ -56,6 +56,26 @@ public class PacmanViewModel
     {
         pacman.Y = value;
     }
+    
+    
+    public void Up(int step)
+    {
+        pacman.Y -= step;
+    }
+
+    public void Down(int step)
+    {
+        pacman.Y += step;
+    }
+
+    public void Left(int step)
+    {
+        pacman.X -= step;
+    }
+    public void Right(int step)
+    {
+        pacman.X += step;
+    }
 
    
 }

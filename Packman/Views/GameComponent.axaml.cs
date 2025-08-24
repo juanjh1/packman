@@ -19,32 +19,33 @@ public partial class GameComponent : UserControl
     public GameComponent()
     {
         InitializeComponent();
-        LoadBloks();
-        DrawBloks();
+        
+        board.GeneratMap(20,20, 20);
         DrawNewPacman();
+        DrawNewBlocks();
 
     }
 
     private void InputElement_OnKeyDown(object? sender, KeyEventArgs e)
     {
         GetCanvas().Children.Clear();
-        
+        int step = 5;
         switch (e.Key)
         {
             case Key.Left:
-                pacmanViewModel.SetX(pacmanViewModel.GetX() + -5);
+                pacmanViewModel.Left(step);
                 break;
             case Key.Right:
-                pacmanViewModel.SetX(pacmanViewModel.GetX() + 5);
+                pacmanViewModel.Right(step);
                 break;
             case Key.Up:
-                Console.WriteLine("Up");
+                pacmanViewModel.Up(step);
                 break;
             case Key.Down:
-                Console.WriteLine("down");
+                pacmanViewModel.Down(step);
                 break;
         }
-        DrawBloks();
+        DrawNewBlocks();
         DrawNewPacman();
     }
 
@@ -87,13 +88,7 @@ public partial class GameComponent : UserControl
         GetCanvas().Children.Add(ellipse);
     }
 
-    public void LoadBloks()
-    {
-        board.addBlock(0,0,400,15);
-        board.addBlock(0,385,400,15);
-        board.addBlock(0,0,15,400);
-        board.addBlock(385,0,15,400);
-    }
+
     
     
     private  Rectangle  NewBlock(double Width, double Height,IImmutableSolidColorBrush Color )
@@ -107,18 +102,19 @@ public partial class GameComponent : UserControl
 
     }
 
-    private void DrawBloks()
-    {   
-        Canvas canva = GetCanvas();
-        foreach (var boardBlock in board.Blocks)
+        
+    public void DrawNewBlocks()
+    {
+        foreach (var boardMapElement in board.MapElements)
         {
-            Rectangle rect = NewBlock(boardBlock.Width, boardBlock.Height, boardBlock.Color);
-
-            Canvas.SetLeft(rect, boardBlock.X);
-            Canvas.SetTop(rect, boardBlock.Y);
-            canva.Children.Add(rect);
+            Rectangle rect = NewBlock(boardMapElement.Width, boardMapElement.Height, boardMapElement.Color);
+            Canvas.SetLeft(rect, boardMapElement.X);
+            Canvas.SetTop(rect, boardMapElement.Y);
+            GetCanvas().Children.Add(rect);
         }
+        
     }
+
     
     
 }

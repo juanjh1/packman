@@ -1,12 +1,29 @@
-namespace Packman.Models;
+using Avalonia.Media;
 
-public class Pacman
+namespace Packman.Models;
+using Interfaces;
+public class Pacman : IMapElement
 {
-    public double X { get; set; }
-    public double Y { get; set; }
-    public double Width { get; set; }
-    public double Height { get; set; }
     public int Points { get; set; }
     public int Lives {get ; set; }
+    public IImmutableSolidColorBrush Color { get; set; } = Brushes.Yellow;
 
+    public void Up(int step)
+    {
+        Y += step;
+    }
+
+    public void Down(int step)
+    {
+        Y -= step;
+    }
+
+    public void Left(int step)
+    {
+        X -= step;
+    }
+    public void Right(int step)
+    {
+        X += step;
+    }
 }
