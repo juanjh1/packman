@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using Avalonia;
 using Avalonia.Controls;
 using Avalonia.Controls.ApplicationLifetimes;
@@ -18,7 +19,15 @@ public partial class GameComponent : UserControl
     public GameComponent()
     {
         InitializeComponent();
-        board = new BoardViewModel(new PacmanViewModel());
+        
+        PacmanViewModel pacmanManager = new PacmanViewModel();
+        DataContext = pacmanManager;
+        List<GosthViewModel>  gosthViewModels = new List<GosthViewModel>();
+        gosthViewModels.Add(new GosthViewModel(Brushes.Cyan));
+        gosthViewModels.Add(new GosthViewModel(Brushes.Red));
+        gosthViewModels.Add(new GosthViewModel(Brushes.Coral));
+        gosthViewModels.Add(new GosthViewModel(Brushes.Pink));
+        board = new BoardViewModel(pacmanManager,  gosthViewModels);
         DrawNewBlocks();
     }
 
@@ -89,9 +98,14 @@ public partial class GameComponent : UserControl
     }
     
     
-    public void DrawNewElipse(double cellWidth, double cellHeight,int row, int col, Canvas canvas, IImmutableSolidColorBrush Color)
+    public void DrawNewElipse(double cellWidth, double cellHeight,int row, int col, Canvas canvas, IImmutableSolidColorBrush Color, int divsize = 1)
     {
-        Ellipse ellipse = NewEllipse(cellWidth, cellHeight, Color);
+        if (divsize <= 0)
+        {
+            throw new ArgumentOutOfRangeException(nameof(divsize));
+        }
+        
+        Ellipse ellipse = NewEllipse(cellWidth/divsize, cellHeight / divsize, Color);
         SetShape(ellipse, cellWidth, cellHeight, row, col, canvas);
     }
     
@@ -118,11 +132,13 @@ public partial class GameComponent : UserControl
         {
             for (int col = 0; col < board.size.cols; col++)
             {
-                if (board.GetType(col, row) == 1) {   DrawBlock(cellWidth, cellHeight, row, col, canvas, Brushes.MediumBlue); }
-                
+                if (board.GetType(col, row) == 1) { DrawBlock(cellWidth, cellHeight, row, col, canvas, Brushes.MediumBlue); }
+                if (board.GetType(col, row) == 2) { DrawNewElipse(cellWidth, cellHeight, row, col, canvas, Brushes.Firebrick, 2); }
                 if (board.GetType(col, row) == 7) { DrawBlock(cellWidth, cellHeight, row, col, canvas, Brushes.Magenta);}
-                
                 if (board.GetType(col, row) == 4){ DrawNewElipse(cellWidth, cellHeight, row, col, canvas, Brushes.Yellow);}
+                if (board.GetType(col, row) == 5){ DrawNewElipse(cellWidth, cellHeight, row, col, canvas, Brushes.Black);}
+                if (board.GetType(col, row) == 3) { DrawNewElipse(cellWidth, cellHeight, row, col, canvas, Brushes.Firebrick); }
+
             }
         }
 

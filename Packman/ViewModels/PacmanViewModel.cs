@@ -1,15 +1,64 @@
 using System;
+using System.Collections.Generic;
+using System.ComponentModel;
+using System.Runtime.CompilerServices;
+using Avalonia.Controls.Chrome;
 using Avalonia.Styling;
 
 namespace Packman.ViewModels;
 using Models;
-public class PacmanViewModel
+public class PacmanViewModel: INotifyPropertyChanged
 {
-    private Pacman pacman = new Pacman()
+    private Pacman pacman;
+
+    private int _lives;
+    private int _score;
+
+    public int Lives
     {
-        Points = 0,
-        Lives = 3
-    };
+        get => _lives;
+        set
+        {
+            if (_lives != value)
+            {
+                _lives = value;
+                OnPropertyChanged();
+            }
+        }
+    }
+
+    public int Score
+    {
+        get => _score;
+        set
+        {
+            if (_score != value)
+            {
+                _score = value;
+                OnPropertyChanged();
+            }
+        }
+    }
+    
+    public PacmanViewModel()
+    {
+        pacman = new Pacman()
+        {
+            Points = 0,
+            Lives = 3
+        };
+
+        Lives = pacman.Lives;  
+        Score = pacman.Points;
+
+    }
+    
+    public event PropertyChangedEventHandler? PropertyChanged;
+    protected void OnPropertyChanged([CallerMemberName] string propertyName = null)
+    {
+        PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(propertyName));
+    }
+    
 
     public int GetX()
     {
@@ -20,12 +69,6 @@ public class PacmanViewModel
     {
         return pacman.Y;
     } 
-
-    public int GetPoints()
-    {
-        return pacman.Points;
-    }
-    
     
     public int GetLives()
     {
@@ -43,25 +86,53 @@ public class PacmanViewModel
         pacman.Y = value;
     }
     
+    public string BasicMove(int[,] map, Dictionary<int, string> actions, int XOffset, int YOffset )
+    {
+        string final = "";
+        int XFinal = pacman.X + XOffset; 
+        int YFinal = pacman.Y + YOffset;
+        
+        int option = map[YFinal ,  XFinal];
+        
+        if (actions.ContainsKey(option) && actions[option] == "N"){ return "N"; }
+
+        if (actions.ContainsKey(option) && actions[option] == "S")
+        {
+            pacman.Points += 20;
+            Score = pacman.Points;
+        }
+        
+        if (actions.ContainsKey(option) && actions[option] == "P")
+        {
+            pacman.Points += 50;
+            Score = pacman.Points;
+            final += "P";
+        }
+        
+        pacman.Y = YFinal;
+        pacman.X = XFinal;
+        return final;
+        
+    }
     
-    public void Up()
+    public string Up(int[,] map, Dictionary<int, string> actions )
     {
-        pacman.Y -= 1;
+       return BasicMove(map, actions, 0, -1);
     }
 
-    public void Down()
+    public string  Down(int[,] map, Dictionary<int, string> actions)
     {
-        pacman.Y += 1;
+        return BasicMove(map, actions, 0, 1);
     }
 
-    public void Left()
+    public string Left(int[,] map,  Dictionary<int, string> actions)
     {
-        pacman.X -= 1;
+        return BasicMove(map, actions, -1,0);
     }
-    public void Right()
+    public string Right(int[,] map,  Dictionary<int, string> actions)
     {
-        pacman.X += 1;
-    }
+        return BasicMove(map, actions, 1,0);
 
-   
+    }
+    
 }
