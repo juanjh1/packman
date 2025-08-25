@@ -1,38 +1,92 @@
+using System;
 using System.Collections.Generic;
+using System.Drawing;
 using Packman.Interfaces;
 using Packman.ViewModels;
 namespace Packman.Models;
 
 
 public class BoardViewModel
-{   
-    PacmanViewModel pacmanViewModel = new PacmanViewModel();
-    public List<IMapElement> MapElements { get; set; } = new List<IMapElement>();
+{
+    private PacmanViewModel pacmanViewModel { set; get; }
+    
+    private int[,] map = new int[,]
+{
+    {1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1},
+    {1,4,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1},
+    {1,0,0,1,1,1,1,1,1,0,0,0,0,0,0,0,1,1,1,1,1,1,1,0,0,0,0,1},
+    {1,0,0,1,1,1,1,1,1,0,0,0,0,0,0,0,1,1,1,1,1,1,1,0,0,0,0,1},
+    {1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1},
+    {1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1},
+    {1,0,0,0,0,0,0,0,0,0,1,1,7,1,1,0,0,0,0,0,0,0,0,0,0,0,0,1},
+    {1,0,0,0,0,0,0,0,0,0,1,5,5,5,1,0,0,0,0,0,0,0,0,0,0,0,0,1},
+    {1,0,0,0,0,0,0,0,0,0,1,1,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0,1},
+    {1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1},
+    {1,0,0,1,1,1,1,1,0,0,0,0,0,0,0,1,1,1,1,1,1,1,0,0,0,0,0,1},
+    {1,0,0,1,1,1,1,1,0,0,0,0,0,0,0,1,1,1,1,1,1,1,0,0,0,0,0,1},
+    {1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1},
+    {1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1},
+    {1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1},
+    {1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1},
 
-    public void AddElement(double x, double y, double width, double height)
+};
+    public (int rows, int cols) size {get; set;}
+    public delegate void Move();
+    public BoardViewModel( PacmanViewModel pacmanController)
+    {  
+         size = (map.GetLength(0), map.GetLength(1));
+         pacmanViewModel = pacmanController; 
+         pacmanViewModel.SetX(1);
+         pacmanViewModel.SetY(1);
+    }
+    
+    private void DeleteElement(int x, int y)
     {
+        map[y, x] = 0;
+    }
+
+    private void SetPacmanOnMap(int x, int y)
+    {
+        map[y, x] = 4;
+    }
+
+    private void MovePackman(Move move)
+    {
+        
+        DeleteElement(pacmanViewModel.GetX(), pacmanViewModel.GetY());
+        move();
+        SetPacmanOnMap(pacmanViewModel.GetX(), pacmanViewModel.GetY());
+    }
+
+    
+    public void PacmanUp()
+    {   
+        MovePackman(pacmanViewModel.Up);
         
     }
 
-    public void GeneratMap(int row, int columns, double area)
+    public void PacmanDown()
+    {   
+        MovePackman(pacmanViewModel.Down);
+    }
+
+    public void PacmanLeft()
     {
-        for (int i = 0; i < row; i++)
-        {
-            for (int j = 0; j < columns; j++)
-            {
-                if (i == 0 || i == row - 1 || j == 0 || j == columns - 1)
-                {
-                    MapElements.Add(new Block()
-                    {
-                        X = j * area,
-                        Y = i * area,
-                        Width = area,
-                        Height = area
-                    });
-                }
-            }
-        }
-       
+        
+        MovePackman(pacmanViewModel.Left);
+        
+    }
+
+    public void PacmanRight()
+    {
+        MovePackman(pacmanViewModel.Right);
+        
+    }
+
+
+    public int  GetType(int x , int y)
+    {
+        return map[y, x];
     }
     
     

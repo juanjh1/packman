@@ -13,46 +13,41 @@ using Packman.Models;
 namespace Packman.Views;
 
 public partial class GameComponent : UserControl
-{   
-    PacmanViewModel pacmanViewModel = new PacmanViewModel();
-    BoardViewModel board = new BoardViewModel();
+{
+    private BoardViewModel board;
     public GameComponent()
     {
         InitializeComponent();
-        
-        board.GeneratMap(20,20, 20);
-        DrawNewPacman();
+        board = new BoardViewModel(new PacmanViewModel());
         DrawNewBlocks();
-
     }
 
     private void InputElement_OnKeyDown(object? sender, KeyEventArgs e)
     {
         GetCanvas().Children.Clear();
-        int step = 5;
         switch (e.Key)
         {
             case Key.Left:
-                pacmanViewModel.Left(step);
+                board.PacmanLeft();
                 break;
             case Key.Right:
-                pacmanViewModel.Right(step);
+                board.PacmanRight();
                 break;
             case Key.Up:
-                pacmanViewModel.Up(step);
+                board.PacmanUp();
                 break;
             case Key.Down:
-                pacmanViewModel.Down(step);
+                board.PacmanDown();
                 break;
         }
         DrawNewBlocks();
-        DrawNewPacman();
+
     }
 
 
     private void GoToMenu(object? sender, RoutedEventArgs e)
     {
-        if (pacmanViewModel.GetPoints() == 0)
+        if (true )
         {
             
         }
@@ -67,28 +62,6 @@ public partial class GameComponent : UserControl
       return this.FindControl<Canvas>("GameCanvas");
         
     }
-
-    private Ellipse NewPackManEllipse()
-    {
-        return new Ellipse()
-        {
-            Width = pacmanViewModel.GetWidth(),
-            Height =  pacmanViewModel.GetHeight(),
-            Fill = Brushes.Yellow
-        };
-
-    }
-
-
-    public void DrawNewPacman()
-    {
-        Ellipse ellipse = NewPackManEllipse();
-        Canvas.SetLeft(ellipse, pacmanViewModel.GetX());
-        Canvas.SetTop(ellipse, pacmanViewModel.GetY());
-        GetCanvas().Children.Add(ellipse);
-    }
-
-
     
     
     private  Rectangle  NewBlock(double Width, double Height,IImmutableSolidColorBrush Color )
@@ -102,19 +75,58 @@ public partial class GameComponent : UserControl
 
     }
 
-        
-    public void DrawNewBlocks()
+
+    private void SetShape(Shape shape, double cellWidth, double cellHeight,int row, int col, Canvas canvas)
     {
-        foreach (var boardMapElement in board.MapElements)
+        Canvas.SetLeft(shape, col * cellWidth);
+        Canvas.SetTop(shape, row * cellHeight);
+        canvas.Children.Add(shape);
+    }
+    private void DrawBlock(double cellWidth, double cellHeight,int row, int col, Canvas canvas, IImmutableSolidColorBrush Color)
+    {
+        Rectangle rect = NewBlock(cellWidth, cellHeight, Color);
+        SetShape(rect, cellWidth, cellHeight, row, col, canvas);
+    }
+    
+    
+    public void DrawNewElipse(double cellWidth, double cellHeight,int row, int col, Canvas canvas, IImmutableSolidColorBrush Color)
+    {
+        Ellipse ellipse = NewEllipse(cellWidth, cellHeight, Color);
+        SetShape(ellipse, cellWidth, cellHeight, row, col, canvas);
+    }
+    
+    private Ellipse NewEllipse(double Width, double Height,IImmutableSolidColorBrush Color)
+    {
+        return new Ellipse()
         {
-            Rectangle rect = NewBlock(boardMapElement.Width, boardMapElement.Height, boardMapElement.Color);
-            Canvas.SetLeft(rect, boardMapElement.X);
-            Canvas.SetTop(rect, boardMapElement.Y);
-            GetCanvas().Children.Add(rect);
-        }
-        
+            Width = Width,
+            Height =  Height,
+            Fill = Color
+        };
+
     }
 
-    
-    
+
+    public void DrawNewBlocks()
+    {
+        double cellWidth  = 400.0 / board.size.cols;
+        double cellHeight = 400.0 / board.size.rows;
+
+        Canvas canvas = GetCanvas();
+
+        for (int row = 0; row < board.size.rows; row++)
+        {
+            for (int col = 0; col < board.size.cols; col++)
+            {
+                if (board.GetType(col, row) == 1) {   DrawBlock(cellWidth, cellHeight, row, col, canvas, Brushes.MediumBlue); }
+                
+                if (board.GetType(col, row) == 7) { DrawBlock(cellWidth, cellHeight, row, col, canvas, Brushes.Magenta);}
+                
+                if (board.GetType(col, row) == 4){ DrawNewElipse(cellWidth, cellHeight, row, col, canvas, Brushes.Yellow);}
+            }
+        }
+
+    }
+
+
 }

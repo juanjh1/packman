@@ -7,33 +7,19 @@ public class PacmanViewModel
 {
     private Pacman pacman = new Pacman()
     {
-        Height = 10,
-        Width = 10,
-        X=50,
-        Y=50,
         Points = 0,
         Lives = 3
     };
 
-    public double GetX()
+    public int GetX()
     {
         return pacman.X;
     } 
     
-    public double GetY()
+    public int GetY()
     {
         return pacman.Y;
     } 
-    
-    public double GetHeight()
-    {
-        return pacman.Height;
-    } 
-    
-    public double GetWidth()
-    {
-        return pacman.Width;
-    }
 
     public int GetPoints()
     {
@@ -46,35 +32,35 @@ public class PacmanViewModel
         return pacman.Lives;
     }
 
-    public void SetX(double value)
+    public void SetX(int value)
     {
         pacman.X = value;
     }
     
     
-    public void SetY(double value)
+    public void SetY(int value)
     {
         pacman.Y = value;
     }
     
     
-    public void Up(int step)
+    public void Up()
     {
-        pacman.Y -= step;
+        pacman.Y -= 1;
     }
 
-    public void Down(int step)
+    public void Down()
     {
-        pacman.Y += step;
+        pacman.Y += 1;
     }
 
-    public void Left(int step)
+    public void Left()
     {
-        pacman.X -= step;
+        pacman.X -= 1;
     }
-    public void Right(int step)
+    public void Right()
     {
-        pacman.X += step;
+        pacman.X += 1;
     }
 
    
