@@ -1,23 +1,21 @@
 using Avalonia.Controls;
-using NAudio.Wave;
+using Packman.ViewModels;
 namespace Packman.Views;
 
 public partial class MainWindow : Window
-{   
-    private IWavePlayer outputDevice;
-    private AudioFileReader audioFile;
+{
+    private AudioViewModel _audioViewModel;
     public MainWindow()
     {
         InitializeComponent();
         MainContent.Content = new MenuComponent();
-        //PlayBackgroundMusic();
+        _audioViewModel = new AudioViewModel();
+        _audioViewModel.Play(@"Assets\Background.mp3");
     }
-    private void PlayBackgroundMusic()
+ 
+    
+    private void MainWindow_Closing(object? sender, System.ComponentModel.CancelEventArgs e)
     {
-        outputDevice = new WaveOutEvent();
-        audioFile = new AudioFileReader(@"C:\Users\diazc\RiderProjects\Packman\Packman\Assets\Background.mp3");
-
-        outputDevice.Init(audioFile);
-        outputDevice.Play();
+       _audioViewModel.Stop();
     }
 }

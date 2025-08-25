@@ -35,3 +35,6 @@ build_metadata.AdditionalFiles.SourceItemGroup = AvaloniaXaml
 
 [C:/Users/diazc/RiderProjects/Packman/Packman/Views/OptionsComponent.axaml]
 build_metadata.AdditionalFiles.SourceItemGroup = AvaloniaXaml
+
+[C:/Users/diazc/RiderProjects/Packman/Packman/Views/ScoreWindow.axaml]
+build_metadata.AdditionalFiles.SourceItemGroup = AvaloniaXaml

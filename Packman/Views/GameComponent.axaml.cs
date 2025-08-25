@@ -16,11 +16,12 @@ namespace Packman.Views;
 public partial class GameComponent : UserControl
 {
     private BoardViewModel board;
+    private PacmanViewModel pacmanManager;
     public GameComponent()
     {
         InitializeComponent();
         
-        PacmanViewModel pacmanManager = new PacmanViewModel();
+         pacmanManager = new PacmanViewModel();
         DataContext = pacmanManager;
         List<GosthViewModel>  gosthViewModels = new List<GosthViewModel>();
         gosthViewModels.Add(new GosthViewModel(Brushes.Cyan));
@@ -54,11 +55,12 @@ public partial class GameComponent : UserControl
     }
 
 
-    private void GoToMenu(object? sender, RoutedEventArgs e)
+    private async void GoToMenu(object? sender, RoutedEventArgs e)
     {
-        if (true )
+        if (pacmanManager.Score > 0)
         {
-            
+            var modal = new ScoreWindow(pacmanManager.Score);
+            await modal.ShowDialog((Window)this.VisualRoot);
         }
         
         (Application.Current.ApplicationLifetime as IClassicDesktopStyleApplicationLifetime)
