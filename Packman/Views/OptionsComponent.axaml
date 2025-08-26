@@ -30,7 +30,7 @@
     
     
     <StackPanel>
-        <CheckBox Content="Darkmode" IsChecked="{Binding SetDarkModeCommand}" />
+        <CheckBox Content="Darkmode" IsChecked="{Binding IsDarkmodeOn }" Checked="ChangeTheme" />
         <Label>Audio</Label>
         <Slider MaxHeight="400"> </Slider>
         <CheckBox></CheckBox>

@@ -14,35 +14,23 @@ namespace Packman.Views;
 
 public partial class OptionsComponent : UserControl
 {
-
-    public OptionsComponent()
+    DarkmodeViewModel _dvm;
+    public OptionsComponent(DarkmodeViewModel dvm)
     {
-        InitializeComponent();      
-        
-        var viewModel = new DarkmodeViewModel();
-
-        this.DataContext = viewModel;
-
-        viewModel.WhenAnyValue(vm => vm.IsDarkmodeOn)
-            .Subscribe(this.ChangeStyle);
-          
+        InitializeComponent();
+        DataContext = dvm;
+        _dvm = dvm;
     }
     
     
-    public void ChangeStyle( bool isdarkmode)
+    public void ChangeTheme( object? sender, RoutedEventArgs e)
     {
-        ThemeVariant  theme = (Application.Current.ApplicationLifetime as IClassicDesktopStyleApplicationLifetime)
-            .MainWindow
-            .ActualThemeVariant;
+        var app = Application.Current;
+        app.RequestedThemeVariant = app.RequestedThemeVariant == ThemeVariant.Dark
+            ? ThemeVariant.Light
+            : ThemeVariant.Dark;
+        _dvm.IsDarkmodeOn = !_dvm.IsDarkmodeOn;
         
-        Console.WriteLine(isdarkmode);
-        
-       //if (theme.ToString() == "Dark")
-       //{
-       //   return true;
-       //}
-
-       //return false;
     }
 
 
@@ -54,6 +42,8 @@ public partial class OptionsComponent : UserControl
     private void Menu(object? sender, RoutedEventArgs e)
     {
         (Application.Current.ApplicationLifetime as IClassicDesktopStyleApplicationLifetime)
-            .MainWindow.FindControl<ContentControl>("MainContent").Content = new MenuComponent();
+            .MainWindow.FindControl<ContentControl>("MainContent").Content = new MenuComponent(_dvm);
     }
+
+
 }

@@ -5,22 +5,24 @@ using Avalonia.Controls;
 using Avalonia.Controls.ApplicationLifetimes;
 using Avalonia.Interactivity;
 using Avalonia.Markup.Xaml;
+using Packman.ViewModels;
 
 namespace Packman.Views;
 
 public partial class MenuComponent : UserControl
 {
-    public event EventHandler? Menu;
-    public MenuComponent()
-    {
+    DarkmodeViewModel _dvm;
+    public MenuComponent( DarkmodeViewModel darkmodeViewModel)
+    {   
         InitializeComponent();
+        _dvm = darkmodeViewModel;
     }
 
 
     private void Play(object? sender, RoutedEventArgs e)
     {
         (Application.Current.ApplicationLifetime as IClassicDesktopStyleApplicationLifetime)
-            .MainWindow.FindControl<ContentControl>("MainContent").Content = new GameComponent();
+            .MainWindow.FindControl<ContentControl>("MainContent").Content = new GameComponent(_dvm);
     }
 
 
@@ -32,7 +34,7 @@ public partial class MenuComponent : UserControl
     private void Options(object? sender, RoutedEventArgs e)
     {
         (Application.Current.ApplicationLifetime as IClassicDesktopStyleApplicationLifetime)
-            .MainWindow.FindControl<ContentControl>("MainContent").Content = new OptionsComponent();
+            .MainWindow.FindControl<ContentControl>("MainContent").Content = new OptionsComponent(_dvm);
     }
     
     

@@ -17,11 +17,12 @@ public partial class GameComponent : UserControl
 {
     private BoardViewModel board;
     private PacmanViewModel pacmanManager;
-    public GameComponent()
+    private DarkmodeViewModel _dvm;
+    public GameComponent( DarkmodeViewModel darkmodeViewModel)
     {
         InitializeComponent();
-        
-         pacmanManager = new PacmanViewModel();
+        _dvm = darkmodeViewModel;
+        pacmanManager = new PacmanViewModel();
         DataContext = pacmanManager;
         List<GosthViewModel>  gosthViewModels = new List<GosthViewModel>();
         gosthViewModels.Add(new GosthViewModel(Brushes.Cyan));
@@ -32,26 +33,40 @@ public partial class GameComponent : UserControl
         DrawNewBlocks();
     }
 
-    private void InputElement_OnKeyDown(object? sender, KeyEventArgs e)
+    private async void InputElement_OnKeyDown(object? sender, KeyEventArgs e)
     {
         GetCanvas().Children.Clear();
+        bool gameOver  = false;
         switch (e.Key)
-        {
+        {   
             case Key.Left:
-                board.PacmanLeft();
+                gameOver = board.PacmanLeft();
                 break;
             case Key.Right:
-                board.PacmanRight();
+                gameOver= board.PacmanRight();
                 break;
             case Key.Up:
-                board.PacmanUp();
+               gameOver=  board.PacmanUp();
                 break;
             case Key.Down:
-                board.PacmanDown();
+                gameOver =board.PacmanDown();
                 break;
+        }
+
+        if (gameOver)
+        {
+            var modal = new GameOver();
+            await modal.ShowDialog((Window)this.VisualRoot);
+            BackToMenu();
         }
         DrawNewBlocks();
 
+    }
+
+    private void BackToMenu()
+    { 
+        (Application.Current.ApplicationLifetime as IClassicDesktopStyleApplicationLifetime)
+            .MainWindow.FindControl<ContentControl>("MainContent").Content = new MenuComponent(_dvm);
     }
 
 
@@ -61,11 +76,8 @@ public partial class GameComponent : UserControl
         {
             var modal = new ScoreWindow(pacmanManager.Score);
             await modal.ShowDialog((Window)this.VisualRoot);
-        }
-        
-        (Application.Current.ApplicationLifetime as IClassicDesktopStyleApplicationLifetime)
-            .MainWindow.FindControl<ContentControl>("MainContent").Content = new MenuComponent();
-        
+        }  
+        BackToMenu();
     }
 
     public Canvas GetCanvas()
@@ -121,7 +133,6 @@ public partial class GameComponent : UserControl
         };
 
     }
-
 
     public void DrawNewBlocks()
     {

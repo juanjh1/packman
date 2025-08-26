@@ -1,27 +1,31 @@
+using System.ComponentModel;
+using System.Runtime.CompilerServices;
+
 namespace Packman.ViewModels;
 using ReactiveUI; 
 using System.Reactive;
 
 
-public class DarkmodeViewModel:  ReactiveObject
+public class DarkmodeViewModel:  INotifyPropertyChanged
 {
     private bool _isDarkmodeOn;
 
     public bool IsDarkmodeOn
     {
-        get => _isDarkmodeOn;
-        set => this.RaiseAndSetIfChanged(ref _isDarkmodeOn, value);
-    }
-    public ReactiveCommand<bool, bool> SetDarkModeCommand{ get; set; }
-    public DarkmodeViewModel()
-    {
-        _isDarkmodeOn = false; 
-
-        SetDarkModeCommand = ReactiveCommand.Create<bool, bool>(isDark =>
+        get { return _isDarkmodeOn; }
+        set { 
         {
-            IsDarkmodeOn = isDark;
-            return IsDarkmodeOn;
-        });
+                _isDarkmodeOn = value;
+                OnPropertyChanged();
 
+            OnPropertyChanged();
+        }}
     }
+    public event PropertyChangedEventHandler? PropertyChanged;
+    protected void OnPropertyChanged([CallerMemberName] string propertyName = null)
+    {
+        PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(propertyName));
+    }
+
+
 }

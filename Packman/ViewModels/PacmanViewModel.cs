@@ -9,7 +9,7 @@ namespace Packman.ViewModels;
 using Models;
 public class PacmanViewModel: INotifyPropertyChanged
 {
-    private Pacman pacman;
+    private Packman _packman;
 
     private int _lives;
     private int _score;
@@ -42,14 +42,14 @@ public class PacmanViewModel: INotifyPropertyChanged
     
     public PacmanViewModel()
     {
-        pacman = new Pacman()
+        _packman = new Packman()
         {
             Points = 0,
             Lives = 3
         };
 
-        Lives = pacman.Lives;  
-        Score = pacman.Points;
+        Lives = _packman.Lives;  
+        Score = _packman.Points;
 
     }
     
@@ -62,77 +62,62 @@ public class PacmanViewModel: INotifyPropertyChanged
 
     public int GetX()
     {
-        return pacman.X;
+        return _packman.X;
     } 
     
     public int GetY()
     {
-        return pacman.Y;
+        return _packman.Y;
     } 
     
     public int GetLives()
     {
-        return pacman.Lives;
+        return _packman.Lives;
     }
 
     public void SetX(int value)
     {
-        pacman.X = value;
+        _packman.X = value;
     }
     
     
     public void SetY(int value)
     {
-        pacman.Y = value;
+        _packman.Y = value;
     }
     
-    public string BasicMove(int[,] map, Dictionary<int, string> actions, int XOffset, int YOffset )
+    public string Up(int[,] map, Dictionary<int, string> actions , bool ghostVulnerable)
     {
-        string final = "";
-        int XFinal = pacman.X + XOffset; 
-        int YFinal = pacman.Y + YOffset;
-        
-        int option = map[YFinal ,  XFinal];
-        
-        if (actions.ContainsKey(option) && actions[option] == "N"){ return "N"; }
-
-        if (actions.ContainsKey(option) && actions[option] == "S")
-        {
-            pacman.Points += 20;
-            Score = pacman.Points;
-        }
-        
-        if (actions.ContainsKey(option) && actions[option] == "P")
-        {
-            pacman.Points += 50;
-            Score = pacman.Points;
-            final += "P";
-        }
-        
-        pacman.Y = YFinal;
-        pacman.X = XFinal;
-        return final;
-        
-    }
-    
-    public string Up(int[,] map, Dictionary<int, string> actions )
-    {
-       return BasicMove(map, actions, 0, -1);
+        string r = _packman.Up(map, actions, ghostVulnerable);
+        SyncWithModel();
+        return r;
     }
 
-    public string  Down(int[,] map, Dictionary<int, string> actions)
+    public string  Down(int[,] map, Dictionary<int, string> actions, bool ghostVulnerable)
     {
-        return BasicMove(map, actions, 0, 1);
+        string r = _packman.Down(map, actions, ghostVulnerable);
+        SyncWithModel();
+        return r;
     }
 
-    public string Left(int[,] map,  Dictionary<int, string> actions)
+    public string Left(int[,] map,  Dictionary<int, string> actions, bool ghostVulnerable)
     {
-        return BasicMove(map, actions, -1,0);
+          string r = _packman.Left(map, actions, ghostVulnerable);
+          SyncWithModel();
+          return r;
     }
-    public string Right(int[,] map,  Dictionary<int, string> actions)
-    {
-        return BasicMove(map, actions, 1,0);
+    public string Right(int[,] map,  Dictionary<int, string> actions, bool ghostVulnerable)
+    {   
+        string r =_packman.Right(map, actions, ghostVulnerable);
+        SyncWithModel();
+        return r;
 
     }
+    private void SyncWithModel()
+    {
+        Lives = _packman.Lives;
+        Score = _packman.Points;
+    }
+
     
 }
