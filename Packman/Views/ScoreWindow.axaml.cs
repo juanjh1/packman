@@ -21,10 +21,14 @@ public partial class ScoreWindow : Window
     {
         string nickName= NickName.Text;
         string score = Score.ToString();
-        string final = nickName +","+score+"\n";
-        vm.SaveScore(final);
-        
+        vm.SaveScore(nickName, score);
         this.Close();
+    }
+    
+    
+    
+    public void load()
+    {
         
     }
 }

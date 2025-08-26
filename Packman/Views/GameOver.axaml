@@ -2,8 +2,37 @@
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
-        mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="450"
+        mc:Ignorable="d" d:DesignWidth="200" d:DesignHeight="250"
         x:Class="Packman.Views.GameOver"
         Title="GameOver">
-    Welcome to Avalonia!
+        
+        
+        <Window.Styles>
+                <Style Selector="Label">
+                        <Setter Property="HorizontalContentAlignment" Value="Center"></Setter>
+                        <Setter Property="VerticalContentAlignment" Value="Center"></Setter>
+                        <Setter Property="FontFamily" Value="Consolas"/>
+                </Style>
+                
+        </Window.Styles>
+        <StackPanel>
+                
+                <Label Classes="title">Game Over</Label>
+                
+                <Grid RowDefinitions="Auto" ColumnDefinitions="Auto,Auto">
+                        <Label Grid.Column="0" Grid.Row="0"> Total points </Label> 
+                        <Label Grid.Column="1"  Grid.Row="" Name="Score" ></Label>
+                </Grid>
+                
+                <Label  Classes="title" >Save your score </Label>
+                <Grid   ColumnDefinitions="Auto, Auto " RowDefinitions="Auto"> 
+                        <Label Grid.Column="0" Grid.Row="0">Nikname: </Label>
+                        <TextBox Grid.Column="1" Grid.Row="0" Name="NickName"></TextBox>
+                </Grid>
+                
+                <Button Content="Save" Click="Save"></Button>
+                
+              
+        </StackPanel>
+        
 </Window>

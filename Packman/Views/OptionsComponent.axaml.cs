@@ -26,10 +26,13 @@ public partial class OptionsComponent : UserControl
     public void ChangeTheme( object? sender, RoutedEventArgs e)
     {
         var app = Application.Current;
-        app.RequestedThemeVariant = app.RequestedThemeVariant == ThemeVariant.Dark
-            ? ThemeVariant.Light
-            : ThemeVariant.Dark;
-        _dvm.IsDarkmodeOn = !_dvm.IsDarkmodeOn;
+        if (_dvm.IsDarkmodeOn)
+        {
+            app.RequestedThemeVariant = ThemeVariant.Light;
+            return;
+        }
+         
+        app.RequestedThemeVariant = ThemeVariant.Dark;
         
     }
 
@@ -39,6 +42,8 @@ public partial class OptionsComponent : UserControl
         throw new NotImplementedException();
     }
 
+ 
+    
     private void Menu(object? sender, RoutedEventArgs e)
     {
         (Application.Current.ApplicationLifetime as IClassicDesktopStyleApplicationLifetime)

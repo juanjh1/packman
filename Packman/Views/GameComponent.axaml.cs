@@ -55,7 +55,7 @@ public partial class GameComponent : UserControl
 
         if (gameOver)
         {
-            var modal = new GameOver();
+            var modal = new GameOver(new ScoreViewModel(), pacmanManager.Score, _dvm);
             await modal.ShowDialog((Window)this.VisualRoot);
             BackToMenu();
         }

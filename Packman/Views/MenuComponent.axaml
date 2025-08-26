@@ -6,7 +6,6 @@
              x:Class="Packman.Views.MenuComponent">
         
     <UserControl.Styles>
-        
         <Style Selector="Button.interface">
             <Setter Property="Cursor" Value="Hand"/>
             <Setter Property="HorizontalAlignment" Value="Center"></Setter>
@@ -25,13 +24,13 @@
         </Style>
         <Style Selector="Button.yellow">
             <Setter Property="Background" Value="Yellow"></Setter>
-            
+        </Style>
+        <Style Selector="Button.pink">
+            <Setter Property="Background" Value="Pink"></Setter>
         </Style>
         <Style Selector="Button.red">
             <Setter Property="Background" Value="Red"></Setter>
         </Style>
-        
-        
     </UserControl.Styles>
 
     <StackPanel>
@@ -42,6 +41,7 @@
         </Image>
         <Button Content="Play"  Classes="interface blue" Click="Play"  />
         <Button Content="Options"  Classes="interface yellow"  Click="Options"/>
+        <Button Content="Scores" Classes="interface pink" Click="Score"   />
         <Button Content="Exit" Classes="interface red" Click="Exit"  />
     </StackPanel>
 </UserControl>

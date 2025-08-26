@@ -13,19 +13,24 @@ public class DarkmodeViewModel:  INotifyPropertyChanged
     public bool IsDarkmodeOn
     {
         get { return _isDarkmodeOn; }
-        set { 
+        set
         {
+            if (_isDarkmodeOn != value)
+            {
                 _isDarkmodeOn = value;
                 OnPropertyChanged();
-
-            OnPropertyChanged();
-        }}
+            }
+        }
+    }
+    
+    public DarkmodeViewModel()
+    {
+        _isDarkmodeOn = true;
     }
     public event PropertyChangedEventHandler? PropertyChanged;
     protected void OnPropertyChanged([CallerMemberName] string propertyName = null)
     {
         PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(propertyName));
     }
-
 
 }

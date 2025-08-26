@@ -13,7 +13,7 @@ public partial class MainWindow : Window
     {   
         InitializeComponent();
         _dvm = new DarkmodeViewModel();
-        _dvm.IsDarkmodeOn =  DarkMode();
+        DataContext = _dvm;
         MainContent.Content = new MenuComponent(_dvm);
         _audioViewModel = new AudioViewModel();
         _audioViewModel.Play(@"Assets\Background.mp3");
@@ -25,11 +25,4 @@ public partial class MainWindow : Window
        _audioViewModel.Stop();
     }
 
-    private bool DarkMode()
-    {
-        var app = Application.Current;
-        Console.WriteLine(app.RequestedThemeVariant.Equals(ThemeVariant.Dark) );
-        return app.RequestedThemeVariant == ThemeVariant.Dark;
-
-    }
 }

@@ -36,6 +36,11 @@ public partial class MenuComponent : UserControl
         (Application.Current.ApplicationLifetime as IClassicDesktopStyleApplicationLifetime)
             .MainWindow.FindControl<ContentControl>("MainContent").Content = new OptionsComponent(_dvm);
     }
-    
-    
+
+
+    private void Score (object? sender, RoutedEventArgs e)
+    {
+        (Application.Current.ApplicationLifetime as IClassicDesktopStyleApplicationLifetime)
+            .MainWindow.FindControl<ContentControl>("MainContent").Content = new ScoreComponent(_dvm);
+    }
 }
