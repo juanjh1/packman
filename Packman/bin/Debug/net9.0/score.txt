@@ -1,6 +1,7 @@
 Pablo,1590
 ,1590
 Anonymous,1590
+lombris,1390
 12,1350
 Anonymous,1240
 katy,1170
@@ -9,6 +10,8 @@ Anonymous,970
 21,920
 Anonymous,790
 Erazo,770
+juan2,690
+23223,670
 Anonymous,620
 Anonymous,400
 Anonymous,370

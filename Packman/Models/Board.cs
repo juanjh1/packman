@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Threading.Tasks;
 using System.Timers;
+using Avalonia.Threading;
 using Packman.Enums;
 
 namespace Packman.Models;
@@ -16,7 +17,10 @@ public class Board
         get => _board;
     }
     
+    public delegate void  EventDelegate();
+    
     private Timer _ghostTimer; 
+    
     private Timer timer;
    
     private (int rows, int cols) _size;
@@ -47,12 +51,12 @@ public class Board
         _board = board;
         _size = (_board.GetLength(0), board.GetLength(1));
         _actions =  new Dictionary<int, string>();
-        
 
+        
     }
     
     
-    public bool MovePackman(Move move, PackmanViewModel packmanViewModel , List<GosthViewModel> ghosts)
+    public bool MovePackman(Move move, PackmanViewModel packmanViewModel , List<GhostViewModel> ghosts)
     {
 
         int lastx = packmanViewModel.GetX();
@@ -93,29 +97,43 @@ public class Board
     public int  GetType(int x , int y) { return _board[y, x]; }
     
     
-    public void LinkGhostsToMap(List<GosthViewModel>gostList)
+    public void LinkGhostsToMap(List<GhostViewModel> gostList)
     {
         int rows = board.GetLength(0);
         int cols = board.GetLength(1);
 
         int ghostIndex = 0;
+        List<(int x, int y)> lastesPoints = new List<(int x, int y)>();
 
         for (int y = 0; y < rows; y++)
         {
             for (int x = 0; x < cols; x++)
             {
-                if (board[y, x] == 5) 
+                if (_board[y, x] == 5 && ghostIndex < gostList.Count && !lastesPoints.Contains((x, y)))
                 {
-                    if (ghostIndex < gostList.Count)
-                    {
-                        gostList[ghostIndex].SetX(x);
-                        gostList[ghostIndex].SetY(y);
-                        ghostIndex++;
-                    }
+  
+
+                    gostList[ghostIndex].SetX(x);
+                    gostList[ghostIndex].SetY(y);
+                    lastesPoints.Add((x, y));
+                                      
+                    Console.WriteLine($"Ghost {ghostIndex}: X={gostList[ghostIndex].GetX()}, Y={gostList[ghostIndex].GetY()}");
+                    ghostIndex++;
                 }
+
+                if (ghostIndex >= gostList.Count)
+                {
+                    break;
+                }
+            }
+
+            if (ghostIndex >= gostList.Count)
+            {
+                break;
             }
         }
     }
+
     
     public  (int x, int y)  LinkPackmanMap(PackmanViewModel packmanViewModel)
     {
@@ -133,10 +151,8 @@ public class Board
         }
         return (-1, -1);
     }
- 
     
-    
-    private async Task SetTemporaryStateAsync(List<GosthViewModel> gostList)
+    private async Task SetTemporaryStateAsync(List<GhostViewModel> gostList)
     {
         foreach (var  gost in gostList)
         {
@@ -151,5 +167,42 @@ public class Board
     }
 
 
+    public void StartGhosts(List<GhostViewModel> ghost , EventDelegate eventDelegate)
+    {
+        _ghostTimer = new Timer(500); 
+        _ghostTimer.Elapsed += (sender, e) => MoveAllGhosts(ghost, eventDelegate);
+        _ghostTimer.AutoReset = true;
+        _ghostTimer.Start();
+    }
     
+    private void MoveAllGhosts(List<GhostViewModel> ghost, EventDelegate eventDelegate)
+    {
+        foreach (var gost in ghost)
+        {
+            Random rnd = new Random();
+            
+            int x = rnd.Next(-1, 2);
+            int y  = rnd.Next(-1, 2);
+            int pos = _board[y + gost.GetY(), x + gost.GetX()];
+            
+            while ( pos == (int) CellType.Wall || pos == (int) CellType.Ghost )
+            {
+                x = rnd.Next(-1, 2);
+                y = rnd.Next(-1, 2);
+                pos = _board[y + gost.GetY(), x + gost.GetX()];
+            }
+            
+            //Console.WriteLine(x + " " + y);
+            //Console.WriteLine(_board[y, x]);
+            board[gost.GetY(), gost.GetX()] = 0;
+            board[y + gost.GetY(), x + gost.GetX()] = 5;
+            //Console.WriteLine($" Y: { gost.GetY()}, X:{  gost.GetX()}");
+            gost.SetX(x + gost.GetX());
+            gost.SetY(y + gost.GetY());
+
+            Dispatcher.UIThread.Post(() => eventDelegate());
+
+        }
+    }
+
 }

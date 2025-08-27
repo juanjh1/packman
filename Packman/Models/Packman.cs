@@ -31,6 +31,8 @@ public class Packman : IMapElement
         }
     }
 
+   
+    
     public IImmutableSolidColorBrush Color { get; set; } = Brushes.Yellow;
     
     private List<MoveResult> BasicMove(int[,] map, (int x, int y)? initialPosition, int XOffset, int YOffset )

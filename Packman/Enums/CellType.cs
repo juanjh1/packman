@@ -6,5 +6,7 @@ public enum CellType
     Wall = 1,
     SmallFruit = 2,
     SuperFruit = 3,
-    Ghost = 5
+    Ghost = 5,
+    GhostWall=7,
+    Packman = 4
 }

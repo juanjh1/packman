@@ -2,12 +2,12 @@ using Avalonia.Media;
 
 namespace Packman.ViewModels;
 using Models;
-public class GosthViewModel
+public class GhostViewModel
 {
     private Ghost ghost {get;set;}
 
 
-    public GosthViewModel(IImmutableSolidColorBrush  color)
+    public GhostViewModel(IImmutableSolidColorBrush  color)
     {
         ghost = new Ghost();
         ghost.Color = color;
@@ -26,7 +26,17 @@ public class GosthViewModel
     
     public void SetY(int y)
     {
-        ghost.X = y;
+        ghost.Y = y;
+    }
+
+    public int GetX()
+    {
+        return ghost.X;
+    }
+
+    public int GetY()
+    {
+        return ghost.Y;
     }
 
 }

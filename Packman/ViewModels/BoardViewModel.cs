@@ -1,22 +1,26 @@
 using System;
 using System.Collections.Generic;
+using System.ComponentModel;
+using System.Runtime.CompilerServices;
 using Packman.Models;
 
 
 namespace Packman.ViewModels;
-public class BoardViewModel
+public class BoardViewModel: INotifyPropertyChanged
 {
     private PackmanViewModel _packman;
     
+    public event Action RequestRender;
     
-    private List<GosthViewModel>  gostList { set; get; }
+    delegate void  eventDelegate();
+    private List<GhostViewModel>  gostList { set; get; }
     
     private Dictionary<int, string> _actions; 
    
     public (int rows, int cols) Size {get; }
     private Board _board;
     
-    public  BoardViewModel( PackmanViewModel packmanController, List<GosthViewModel> gosthController )
+    public  BoardViewModel( PackmanViewModel packmanController, List<GhostViewModel> gosthController )
     {  
          
          
@@ -44,9 +48,17 @@ public class BoardViewModel
          gostList = gosthController;
          _actions = new Dictionary<int, string>();
          (int x, int y)? initial_position =_board.LinkPackmanMap(_packman);
+         
          _board.intialPosition = initial_position;
          _board.LinkGhostsToMap(gostList);
+         foreach (var gosth in gostList)
+         {
+             Console.WriteLine($"Ghost : X={gosth.GetX()}, Y={gosth.GetY()}");
+             
+         }
+         _board.StartGhosts(gostList, TriggerRender);
          Size =  _board.Size;
+         
     }
     
     
@@ -79,5 +91,24 @@ public class BoardViewModel
     {
         return _board.GetType(x, y);
     }
+
+    public event PropertyChangedEventHandler? PropertyChanged;
+
+    protected virtual void OnPropertyChanged([CallerMemberName] string? propertyName = null)
+    {
+        PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(propertyName));
+    }
+
+    protected bool SetField<T>(ref T field, T value, [CallerMemberName] string? propertyName = null)
+    {
+        if (EqualityComparer<T>.Default.Equals(field, value)) return false;
+        field = value;
+        OnPropertyChanged(propertyName);
+        return true;
+    }
     
+    public void TriggerRender()
+    {
+        RequestRender?.Invoke();
+    }
 }

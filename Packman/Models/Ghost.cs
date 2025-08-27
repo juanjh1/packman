@@ -1,9 +1,13 @@
+using System;
+
 namespace Packman.Models;
 using Interfaces;
+using Enums;
 public class Ghost:  IMapElement
 {
     private int _x;
     private int _y;
+    private CellType _type;
 
     public int Y
     {
@@ -13,7 +17,7 @@ public class Ghost:  IMapElement
             _y = value;
         }
     }
-
+    public string image {set; get;} 
     public int X
     {
         get => _x;
@@ -22,7 +26,8 @@ public class Ghost:  IMapElement
             _x =  value;
         }
     }
-
+    
+     
     private bool _vunerableState = false;
 
     public bool ImVulnerable
@@ -32,4 +37,7 @@ public class Ghost:  IMapElement
     }
     
     public string Name { get; set; }
+    
+    
+    
 }
