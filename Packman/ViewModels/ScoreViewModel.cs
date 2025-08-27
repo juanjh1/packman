@@ -1,16 +1,24 @@
 using System.Collections.Generic;
+using System.Collections.ObjectModel;
 using System.Data;
 using Packman.Services;
 
 namespace Packman.ViewModels;
+using Models;
 
 public class ScoreViewModel
 {
     
     private readonly FileService fileService = new FileService();
 
-  
+    public ObservableCollection<Player> Players { get; set; }
 
+    public ScoreViewModel()
+    {
+        Players = Scores();
+        Players.Add(new Player { Name = "TEST", Score = 9999 });
+    }
+    
     private void SaveScoreBasic(string entry)
     {
         string content = LoadScore();
@@ -62,19 +70,32 @@ public class ScoreViewModel
         return content;
     }
 
-    public List<(string name, int score)> Scores()
+    public ObservableCollection<Player> Scores()
     {
         string[] rawScores = LoadScore().Split("\n");
 
-        List<(string name, int score)> scores = new List<(string name, int score)>();
-
-        for (int score = 0; score < rawScores.Length; score++)
+        ObservableCollection<Player> scores = new ObservableCollection<Player>();
+        
+        foreach (var line in rawScores)
         {
-            string[] data = rawScores[score].Split(',');
-            string name = data[0] ;
-            int points = int.Parse(data[1]);
-            scores.Add((name, points));
+            if (string.IsNullOrWhiteSpace(line)) 
+                continue; 
+
+            string[] data = line.Split(',');
+            if (data.Length < 2) 
+                continue; 
+
+            string name = data[0].Trim();
+            if (!int.TryParse(data[1].Trim(), out int points))
+                continue; 
+
+            scores.Add(new Player
+            {
+                Name = name,
+                Score = points
+            });
         }
+
         return scores;
     }
 

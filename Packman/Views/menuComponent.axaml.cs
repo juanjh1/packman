@@ -41,6 +41,6 @@ public partial class MenuComponent : UserControl
     private void Score (object? sender, RoutedEventArgs e)
     {
         (Application.Current.ApplicationLifetime as IClassicDesktopStyleApplicationLifetime)
-            .MainWindow.FindControl<ContentControl>("MainContent").Content = new ScoreComponent(_dvm);
+            .MainWindow.FindControl<ContentControl>("MainContent").Content = new ScoreComponent(_dvm, new ScoreViewModel());
     }
 }

@@ -3,6 +3,77 @@
              xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
              xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
              mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="450"
-             x:Class="Packman.Views.ScoreComponent">
+             xmlns:vm="using:Packman.ViewModels"
+             x:Class="Packman.Views.ScoreComponent"
+             xmlns:ava="clr-namespace:Avalonia.Controls;assembly=Avalonia.Controls.DataGrid"
+             x:DataType="vm:ScoreViewModel"
+             xmlns:models="using:Packman.Models">
+    
+    
+    
+    <UserControl.Styles>
+        
+        <Style Selector="Label.title">
+            <Setter Property="HorizontalAlignment" Value="Center"></Setter>
+            <Setter Property="Margin" Value="10"></Setter>
+            <Setter Property="FontSize" Value="30"></Setter>
+            <Setter Property="FontFamily" Value="Consolas"/>
+        </Style>
+        
+        <Style Selector="Grid">
+            <Setter Property="HorizontalAlignment" Value="Center"></Setter>
+            <Setter Property="MaxWidth" Value="400"></Setter>
+            <Setter Property="Margin" Value="20"></Setter>
+        </Style>
+        
+        <Style Selector="Button">
+            <Setter Property="HorizontalAlignment" Value="Center"></Setter>
+            <Setter Property="Background" Value="Red"></Setter>
+            <Setter Property="HorizontalContentAlignment" Value="Center"></Setter>
+            <Setter Property="VerticalAlignment" Value="Center"></Setter>
+            <Setter Property="Width" Value="120"></Setter>
+            <Setter Property="Height" Value="30"></Setter>
+        </Style>
+        
+        <Style Selector="Label.column">
+            <Setter Property="Background" Value="Cyan"></Setter>
+            <Setter Property="Margin" Value="5"></Setter>
+            <Setter Property="Width" Value="120"></Setter>
+            <Setter Property="Height" Value="30"></Setter>
+            <Setter Property="HorizontalContentAlignment" Value="Center"></Setter>
+            <Setter Property="VerticalAlignment" Value="Center"></Setter>
+            <Setter Property="FontWeight" Value="Bold"></Setter>
+        </Style>
+        
+    </UserControl.Styles>
+    
+    
+    <StackPanel>
+                <Label Content="Position Table" Classes="title"/>
+             
+                <Grid RowDefinitions="Auto" ColumnDefinitions="Auto,Auto">
+                    <Label Grid.Column="0" Grid.Row="0" Classes="column">Username</Label>
+                    <Label Grid.Column="1" Grid.Row="0" Classes="column">Score</Label>
+                </Grid>
+
+                <ListBox 
+                         ItemsSource="{Binding Players}"
+                         MaxHeight="400"
+                         MaxWidth="400"
+                         >
+                    <ListBox.ItemTemplate>
+                        <DataTemplate>
+                            <Grid ColumnDefinitions="*,Auto" Margin="2">
+                                <TextBlock Grid.Column="0" Text="{Binding Name}" />
+                                <TextBlock Grid.Column="1" Text="{Binding Score}" HorizontalAlignment="Right"/>
+                            </Grid>
+                        </DataTemplate>
+                    </ListBox.ItemTemplate>
+                </ListBox>
+
+
+                <Button Content="Exit" Click="Menu"></Button>
+                
+    </StackPanel>
     
 </UserControl>

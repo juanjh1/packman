@@ -1,3 +1,4 @@
+using System;
 using Avalonia;
 using Avalonia.Controls;
 using Avalonia.Controls.ApplicationLifetimes;
@@ -10,10 +11,14 @@ using Packman.ViewModels;
 public partial class ScoreComponent : UserControl
 {
     private DarkmodeViewModel _dvm;
-    public ScoreComponent(DarkmodeViewModel dvm)
+    private ScoreViewModel _svm;
+    public ScoreComponent(DarkmodeViewModel dvm, ScoreViewModel svm)
     {
         InitializeComponent();
         _dvm = dvm;
+        _svm = svm;
+        DataContext = _svm;
+
     }
     
     

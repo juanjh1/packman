@@ -36,7 +36,9 @@ public partial class GameComponent : UserControl
     private async void InputElement_OnKeyDown(object? sender, KeyEventArgs e)
     {
         GetCanvas().Children.Clear();
+        
         bool gameOver  = false;
+        
         switch (e.Key)
         {   
             case Key.Left:
@@ -59,6 +61,7 @@ public partial class GameComponent : UserControl
             await modal.ShowDialog((Window)this.VisualRoot);
             BackToMenu();
         }
+        
         DrawNewBlocks();
 
     }
@@ -68,8 +71,7 @@ public partial class GameComponent : UserControl
         (Application.Current.ApplicationLifetime as IClassicDesktopStyleApplicationLifetime)
             .MainWindow.FindControl<ContentControl>("MainContent").Content = new MenuComponent(_dvm);
     }
-
-
+    
     private async void GoToMenu(object? sender, RoutedEventArgs e)
     {
         if (pacmanManager.Score > 0)
@@ -86,7 +88,6 @@ public partial class GameComponent : UserControl
         
     }
     
-    
     private  Rectangle  NewBlock(double Width, double Height,IImmutableSolidColorBrush Color )
     {
         return new Rectangle
@@ -97,8 +98,7 @@ public partial class GameComponent : UserControl
         };
 
     }
-
-
+    
     private void SetShape(Shape shape, double cellWidth, double cellHeight,int row, int col, Canvas canvas)
     {
         Canvas.SetLeft(shape, col * cellWidth);
@@ -110,7 +110,6 @@ public partial class GameComponent : UserControl
         Rectangle rect = NewBlock(cellWidth, cellHeight, Color);
         SetShape(rect, cellWidth, cellHeight, row, col, canvas);
     }
-    
     
     public void DrawNewElipse(double cellWidth, double cellHeight,int row, int col, Canvas canvas, IImmutableSolidColorBrush Color, int divsize = 1)
     {

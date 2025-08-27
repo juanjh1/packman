@@ -29,7 +29,6 @@ public class Packman : IMapElement
         }
     }
 
-       
     public IImmutableSolidColorBrush Color { get; set; } = Brushes.Yellow;
     
     private string BasicMove(int[,] map, Dictionary<int, string> actions, int XOffset, int YOffset , bool vulnerable)

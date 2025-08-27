@@ -28,7 +28,19 @@ public partial class GameOver : Window
         string score = _score.ToString();
         _vm.SaveScore(nickName, score);
         (Application.Current.ApplicationLifetime as IClassicDesktopStyleApplicationLifetime)
-            .MainWindow.FindControl<ContentControl>("MainContent").Content = new ScoreComponent(_dvm);
+            .MainWindow.FindControl<ContentControl>("MainContent").Content = new MenuComponent(_dvm);
+        this.Close();
     }
+    
+    private void PlayAgain(object? sender, RoutedEventArgs e)
+    {
+        this.Close(); 
+        Avalonia.Threading.Dispatcher.UIThread.Post(() =>
+        {
+            var main = (Application.Current.ApplicationLifetime as IClassicDesktopStyleApplicationLifetime).MainWindow;
+            main.FindControl<ContentControl>("MainContent").Content = new GameComponent(_dvm);
+        });
+    }
+
     
 }

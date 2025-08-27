@@ -4,34 +4,75 @@
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         mc:Ignorable="d" d:DesignWidth="200" d:DesignHeight="250"
         x:Class="Packman.Views.GameOver"
-        Title="GameOver">
+        Title="GameOver"
+        Width="400"
+        Height="250"
+        CanResize="False">
         
         
         <Window.Styles>
+                
                 <Style Selector="Label">
                         <Setter Property="HorizontalContentAlignment" Value="Center"></Setter>
                         <Setter Property="VerticalContentAlignment" Value="Center"></Setter>
                         <Setter Property="FontFamily" Value="Consolas"/>
                 </Style>
                 
+                <Style Selector="Label.title">
+                        <Setter Property="Foreground" Value="Red"></Setter>
+                        <Setter Property="FontSize" Value="30"></Setter>
+                </Style>
+                
+                <Style Selector="StackPanel.score">
+                        <Setter Property="HorizontalAlignment" Value="Center"></Setter>
+                        <Setter Property="Margin" Value="20"></Setter>
+                </Style>
+                
+                <Style Selector="Grid.div">
+                        <Setter Property="HorizontalAlignment" Value="Center"></Setter>
+                        <Setter Property="Margin" Value="15"></Setter>
+                </Style>
+                
+                <Style Selector="Button">
+                        <Setter Property="Margin" Value="5"></Setter>
+                </Style>
+                
+                <Style Selector="Label.div-title">
+                        <Setter Property="Margin" Value=" 0 0 0 5"></Setter>
+                </Style>
+                
+                <Style Selector="Button.save">
+                        <Setter Property="Background" Value="Green"></Setter>
+                </Style>
+                
+                <Style Selector="Button.play-again">
+                        <Setter Property="Background" Value="Cyan"></Setter>
+                </Style>
+
         </Window.Styles>
+        
         <StackPanel>
                 
                 <Label Classes="title">Game Over</Label>
                 
-                <Grid RowDefinitions="Auto" ColumnDefinitions="Auto,Auto">
+                <Grid  Classes="div" RowDefinitions="Auto" ColumnDefinitions="Auto,Auto">
                         <Label Grid.Column="0" Grid.Row="0"> Total points </Label> 
                         <Label Grid.Column="1"  Grid.Row="" Name="Score" ></Label>
                 </Grid>
                 
-                <Label  Classes="title" >Save your score </Label>
-                <Grid   ColumnDefinitions="Auto, Auto " RowDefinitions="Auto"> 
-                        <Label Grid.Column="0" Grid.Row="0">Nikname: </Label>
-                        <TextBox Grid.Column="1" Grid.Row="0" Name="NickName"></TextBox>
+                <StackPanel Classes="score">
+                        <Label  Classes="div-title">Save your score </Label>
+                        <Grid  ColumnDefinitions="Auto, Auto " RowDefinitions="Auto"> 
+                                <Label Grid.Column="0" Grid.Row="0">Nikname: </Label>
+                                <TextBox Grid.Column="1" Grid.Row="0" Name="NickName"></TextBox>
+                        </Grid>     
+                </StackPanel>
+                      
+                <Grid  Classes="div" RowDefinitions="Auto" ColumnDefinitions="Auto,Auto">
+                        <Button Grid.Column="0" Grid.Row="0"  Content="Save" Click="Save" Classes="save"></Button>
+                        <Button Grid.Column="1" Grid.Row="0" Content="Play Again" Click="PlayAgain" Classes="play-again"></Button>
                 </Grid>
-                
-                <Button Content="Save" Click="Save"></Button>
-                
+     
               
         </StackPanel>
         

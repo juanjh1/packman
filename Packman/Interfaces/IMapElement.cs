@@ -24,7 +24,10 @@ public class IMapElement
             _x =  value;
         }
     }
+    
     public double Width { get; set; }
+    
     public double Height { get; set; }
+    
     public IImmutableSolidColorBrush Color { get; set; } = Brushes.Blue;
 }
