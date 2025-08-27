@@ -5,12 +5,12 @@
              xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
              mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="450"
              x:Class="Packman.Views.GameComponent"
-             x:DataType="vm:PacmanViewModel"
+             x:DataType="vm:PackmanViewModel"
              >
     
     
     <UserControl.DataContext>
-        <vm:PacmanViewModel/>
+        <vm:PackmanViewModel/>
     </UserControl.DataContext>
 
     <UserControl.Styles>

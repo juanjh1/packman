@@ -31,7 +31,7 @@ public class Packman : IMapElement
 
     public IImmutableSolidColorBrush Color { get; set; } = Brushes.Yellow;
     
-    private string BasicMove(int[,] map, Dictionary<int, string> actions, int XOffset, int YOffset , bool vulnerable)
+    private string BasicMove(int[,] map, Dictionary<int, string> actions, int XOffset, int YOffset )
     {
         string final = "";
         int XFinal = this._x + XOffset; 
@@ -54,11 +54,8 @@ public class Packman : IMapElement
 
         if (actions.ContainsKey(option) && actions[option] == "G")
         {
-            if (!vulnerable)
-            {  
-                Lives -= 1;
-                
-            }
+          
+            Lives -= 1;
 
             if (Lives <= 0)
             {
@@ -72,9 +69,9 @@ public class Packman : IMapElement
         
     }
     
-    public string Up(int[,] map, Dictionary<int, string> actions, bool ghostIsVunerable) => BasicMove(map, actions, 0, -1, ghostIsVunerable);
-    public string Down(int[,] map, Dictionary<int, string> actions, bool ghostIsVunerable) => BasicMove(map, actions, 0, 1, ghostIsVunerable);
-    public string Left(int[,] map, Dictionary<int, string> actions, bool ghostIsVunerable) => BasicMove(map, actions, -1, 0, ghostIsVunerable);
-    public string Right(int[,] map, Dictionary<int, string> actions, bool ghostIsVunerable) => BasicMove(map, actions, 1, 0, ghostIsVunerable);
+    public string Up(int[,] map, Dictionary<int, string> actions) => BasicMove(map, actions, 0, -1);
+    public string Down(int[,] map, Dictionary<int, string> actions) => BasicMove(map, actions, 0, 1);
+    public string Left(int[,] map, Dictionary<int, string> actions) => BasicMove(map, actions, -1, 0);
+    public string Right(int[,] map, Dictionary<int, string> actions) => BasicMove(map, actions, 1, 0);
     
 }

@@ -16,20 +16,20 @@ namespace Packman.Views;
 public partial class GameComponent : UserControl
 {
     private BoardViewModel board;
-    private PacmanViewModel pacmanManager;
+    private PackmanViewModel _packmanManager;
     private DarkmodeViewModel _dvm;
-    public GameComponent( DarkmodeViewModel darkmodeViewModel)
+    public  GameComponent( DarkmodeViewModel darkmodeViewModel)
     {
         InitializeComponent();
         _dvm = darkmodeViewModel;
-        pacmanManager = new PacmanViewModel();
-        DataContext = pacmanManager;
+        _packmanManager = new PackmanViewModel();
+        DataContext = _packmanManager;
         List<GosthViewModel>  gosthViewModels = new List<GosthViewModel>();
         gosthViewModels.Add(new GosthViewModel(Brushes.Cyan));
         gosthViewModels.Add(new GosthViewModel(Brushes.Red));
         gosthViewModels.Add(new GosthViewModel(Brushes.Coral));
         gosthViewModels.Add(new GosthViewModel(Brushes.Pink));
-        board = new BoardViewModel(pacmanManager,  gosthViewModels);
+        board = new BoardViewModel(_packmanManager,  gosthViewModels);
         DrawNewBlocks();
     }
 
@@ -57,7 +57,7 @@ public partial class GameComponent : UserControl
 
         if (gameOver)
         {
-            var modal = new GameOver(new ScoreViewModel(), pacmanManager.Score, _dvm);
+            var modal = new GameOver(new ScoreViewModel(), _packmanManager.Score, _dvm);
             await modal.ShowDialog((Window)this.VisualRoot);
             BackToMenu();
         }
@@ -74,9 +74,9 @@ public partial class GameComponent : UserControl
     
     private async void GoToMenu(object? sender, RoutedEventArgs e)
     {
-        if (pacmanManager.Score > 0)
+        if (_packmanManager.Score > 0)
         {
-            var modal = new ScoreWindow(pacmanManager.Score);
+            var modal = new ScoreWindow(_packmanManager.Score);
             await modal.ShowDialog((Window)this.VisualRoot);
         }  
         BackToMenu();
@@ -135,14 +135,14 @@ public partial class GameComponent : UserControl
 
     public void DrawNewBlocks()
     {
-        double cellWidth  = 400.0 / board.size.cols;
-        double cellHeight = 400.0 / board.size.rows;
+        double cellWidth  = 400.0 / board.Size.cols;
+        double cellHeight = 400.0 / board.Size.rows;
 
         Canvas canvas = GetCanvas();
 
-        for (int row = 0; row < board.size.rows; row++)
+        for (int row = 0; row < board.Size.rows; row++)
         {
-            for (int col = 0; col < board.size.cols; col++)
+            for (int col = 0; col < board.Size.cols; col++)
             {
                 if (board.GetType(col, row) == 1) { DrawBlock(cellWidth, cellHeight, row, col, canvas, Brushes.MediumBlue); }
                 if (board.GetType(col, row) == 2) { DrawNewElipse(cellWidth, cellHeight, row, col, canvas, Brushes.Firebrick, 2); }

@@ -16,7 +16,6 @@ public class ScoreViewModel
     public ScoreViewModel()
     {
         Players = Scores();
-        Players.Add(new Player { Name = "TEST", Score = 9999 });
     }
     
     private void SaveScoreBasic(string entry)

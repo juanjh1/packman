@@ -37,7 +37,16 @@
         
         <Style Selector="Label.column">
             <Setter Property="Background" Value="Cyan"></Setter>
-            <Setter Property="Margin" Value="5"></Setter>
+            <Setter Property="Margin" Value="2"></Setter>
+            <Setter Property="Width" Value="120"></Setter>
+            <Setter Property="Height" Value="30"></Setter>
+            <Setter Property="HorizontalContentAlignment" Value="Center"></Setter>
+            <Setter Property="VerticalAlignment" Value="Center"></Setter>
+            <Setter Property="FontWeight" Value="Bold"></Setter>
+        </Style>
+        
+        <Style Selector="Label.row">
+            <Setter Property="Margin" Value="2"></Setter>
             <Setter Property="Width" Value="120"></Setter>
             <Setter Property="Height" Value="30"></Setter>
             <Setter Property="HorizontalContentAlignment" Value="Center"></Setter>
@@ -58,14 +67,15 @@
 
                 <ListBox 
                          ItemsSource="{Binding Players}"
-                         MaxHeight="400"
+                         MaxHeight="300"
                          MaxWidth="400"
                          >
                     <ListBox.ItemTemplate>
                         <DataTemplate>
-                            <Grid ColumnDefinitions="*,Auto" Margin="2">
-                                <TextBlock Grid.Column="0" Text="{Binding Name}" />
-                                <TextBlock Grid.Column="1" Text="{Binding Score}" HorizontalAlignment="Right"/>
+                            <Grid ColumnDefinitions="*,*,Auto" Margin="2">
+                                <Label Grid.Column="0" Classes="row" Content="{Binding Name}" />
+                                <Label Grid.Column="1" Content="|" />
+                                <Label Grid.Column="2" Classes="row" Content="{Binding Score}" HorizontalAlignment="Right"/>
                             </Grid>
                         </DataTemplate>
                     </ListBox.ItemTemplate>

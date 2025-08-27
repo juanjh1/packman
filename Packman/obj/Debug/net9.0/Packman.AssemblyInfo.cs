@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("Packman")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+aee1b148b37610a7f69288a17c499c45ba24925e")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+2e4c2325ad099b92f24dd28a941697a28136243e")]
 [assembly: System.Reflection.AssemblyProductAttribute("Packman")]
 [assembly: System.Reflection.AssemblyTitleAttribute("Packman")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

@@ -9,6 +9,7 @@ public partial class MainWindow : Window
 {
     private AudioViewModel _audioViewModel;
     private DarkmodeViewModel _dvm;
+    
     public MainWindow()
     {   
         InitializeComponent();

@@ -7,7 +7,7 @@ using Avalonia.Styling;
 
 namespace Packman.ViewModels;
 using Models;
-public class PacmanViewModel: INotifyPropertyChanged
+public class PackmanViewModel: INotifyPropertyChanged
 {
     private Packman _packman;
 
@@ -40,7 +40,7 @@ public class PacmanViewModel: INotifyPropertyChanged
         }
     }
     
-    public PacmanViewModel()
+    public PackmanViewModel()
     {
         _packman = new Packman()
         {
@@ -86,29 +86,29 @@ public class PacmanViewModel: INotifyPropertyChanged
         _packman.Y = value;
     }
     
-    public string Up(int[,] map, Dictionary<int, string> actions , bool ghostVulnerable)
+    public string Up(int[,] map, Dictionary<int, string> actions  )
     {
-        string r = _packman.Up(map, actions, ghostVulnerable);
+        string r = _packman.Up(map, actions);
         SyncWithModel();
         return r;
     }
 
-    public string  Down(int[,] map, Dictionary<int, string> actions, bool ghostVulnerable)
+    public string  Down(int[,] map, Dictionary<int, string> actions )
     {
-        string r = _packman.Down(map, actions, ghostVulnerable);
+        string r = _packman.Down(map, actions );
         SyncWithModel();
         return r;
     }
 
-    public string Left(int[,] map,  Dictionary<int, string> actions, bool ghostVulnerable)
+    public string Left(int[,] map,  Dictionary<int, string> actions )
     {
-          string r = _packman.Left(map, actions, ghostVulnerable);
+          string r = _packman.Left(map, actions);
           SyncWithModel();
           return r;
     }
-    public string Right(int[,] map,  Dictionary<int, string> actions, bool ghostVulnerable)
+    public string Right(int[,] map,  Dictionary<int, string> actions )
     {   
-        string r =_packman.Right(map, actions, ghostVulnerable);
+        string r =_packman.Right(map, actions);
         SyncWithModel();
         return r;
 
