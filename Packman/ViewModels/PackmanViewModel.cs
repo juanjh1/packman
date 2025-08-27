@@ -2,8 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.ComponentModel;
 using System.Runtime.CompilerServices;
-using Avalonia.Controls.Chrome;
-using Avalonia.Styling;
+using Packman.Enums;
 
 namespace Packman.ViewModels;
 using Models;
@@ -86,31 +85,31 @@ public class PackmanViewModel: INotifyPropertyChanged
         _packman.Y = value;
     }
     
-    public string Up(int[,] map, Dictionary<int, string> actions  )
+    public List<MoveResult> Up(int[,] map, (int x, int y)? initialPosition  )
     {
-        string r = _packman.Up(map, actions);
+        List<MoveResult> m = _packman.Up(map, initialPosition);
         SyncWithModel();
-        return r;
+        return m;
     }
 
-    public string  Down(int[,] map, Dictionary<int, string> actions )
+    public List<MoveResult>  Down(int[,] map,(int x, int y)? initialPosition )
     {
-        string r = _packman.Down(map, actions );
+        List<MoveResult> m = _packman.Down(map, initialPosition );
         SyncWithModel();
-        return r;
+        return m;
     }
 
-    public string Left(int[,] map,  Dictionary<int, string> actions )
+    public List<MoveResult> Left(int[,] map,  (int x, int y)? initialPosition)
     {
-          string r = _packman.Left(map, actions);
+          List<MoveResult> m = _packman.Left(map, initialPosition);
           SyncWithModel();
-          return r;
+          return m;
     }
-    public string Right(int[,] map,  Dictionary<int, string> actions )
+    public List<MoveResult> Right(int[,] map,  (int x, int y)? initialPosition )
     {   
-        string r =_packman.Right(map, actions);
+        List<MoveResult> m =_packman.Right(map, initialPosition);
         SyncWithModel();
-        return r;
+        return m;
 
     }
     private void SyncWithModel()

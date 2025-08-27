@@ -1,6 +1,8 @@
+using System;
 using System.Collections.Generic;
 using System.Threading.Tasks;
 using System.Timers;
+using Packman.Enums;
 
 namespace Packman.Models;
 using ViewModels;
@@ -14,10 +16,11 @@ public class Board
         get => _board;
     }
     
-        
+    private Timer _ghostTimer; 
     private Timer timer;
    
     private (int rows, int cols) _size;
+    public (int x, int y)? intialPosition { get; set; } = null;
 
     public (int rows, int cols) Size
     {
@@ -37,14 +40,14 @@ public class Board
         _board[y, x] = 4;
     }
     
-    public delegate string Move(int[,] map,Dictionary<int, string> actions );
+    public delegate List<MoveResult> Move(int[,] map, (int x, int y)? initialPosition );
 
     public Board(int [,] board)
     {
         _board = board;
         _size = (_board.GetLength(0), board.GetLength(1));
         _actions =  new Dictionary<int, string>();
-        LoadActions();
+        
 
     }
     
@@ -54,21 +57,29 @@ public class Board
 
         int lastx = packmanViewModel.GetX();
         int lasty = packmanViewModel.GetY();
+
+        if (intialPosition == null)
+        {
+            intialPosition = (1, 1);
+        }
         
-        string descriptor = move( _board, _actions );
+        List<MoveResult> descriptor = move( _board, intialPosition );
+
+        Console.WriteLine(descriptor);
         
-        
-        if (!descriptor.Contains("N"))
+        Console.WriteLine(descriptor.Count);
+        Console.WriteLine(!descriptor.Exists(d => d == MoveResult.Blocked));
+        if (!descriptor.Exists(d => d == MoveResult.Blocked))
         {
             DeleteElement(lastx, lasty);
         }
-
-        if ( descriptor.Contains("P"))
+        
+        if ( descriptor.Exists(d => d == MoveResult.AteSuperFruit) )
         {
             SetTemporaryStateAsync(ghosts);
         }
 
-        if (descriptor.Contains("O"))
+        if (descriptor.Exists(d => d == MoveResult.Died))
         {
             return true;
         }
@@ -106,7 +117,7 @@ public class Board
         }
     }
     
-    public void  LinkPackmanMap(PackmanViewModel packmanViewModel)
+    public  (int x, int y)  LinkPackmanMap(PackmanViewModel packmanViewModel)
     {
         for (int y = 0; y < this._board.GetLength(0); y++)
         {
@@ -116,21 +127,13 @@ public class Board
                 {
                     packmanViewModel.SetX(x);
                     packmanViewModel.SetY(y);
+                    return (x, y);
                 } 
             }
         }
+        return (-1, -1);
     }
-    private void LoadActions()
-    {
-        // muro 
-        _actions[1] = "N";
-        // creo que es small fruit <- no recuerdo 
-        _actions[2] = "S";
-        // G de Ghost xd 
-        _actions[5] = "G";
-        // creo que son las super esferas
-        _actions[3] = "P";
-    }
+ 
     
     
     private async Task SetTemporaryStateAsync(List<GosthViewModel> gostList)

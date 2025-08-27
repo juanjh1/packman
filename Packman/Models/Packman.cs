@@ -1,8 +1,10 @@
+using System;
 using System.Collections.Generic;
 using Avalonia.Media;
 
 namespace Packman.Models;
 using Interfaces;
+using Enums;
 public class Packman : IMapElement
 {
     public int Points { get; set; }
@@ -31,7 +33,7 @@ public class Packman : IMapElement
 
     public IImmutableSolidColorBrush Color { get; set; } = Brushes.Yellow;
     
-    private string BasicMove(int[,] map, Dictionary<int, string> actions, int XOffset, int YOffset )
+    private List<MoveResult> BasicMove(int[,] map, (int x, int y)? initialPosition, int XOffset, int YOffset )
     {
         string final = "";
         int XFinal = this._x + XOffset; 
@@ -39,39 +41,50 @@ public class Packman : IMapElement
         
         int option = map[YFinal ,  XFinal];
         
-        if (actions.ContainsKey(option) && actions[option] == "N"){ return "N"; }
-
-        if (actions.ContainsKey(option) && actions[option] == "S")
-        {
-            this.Points += 20;
-        }
+        List<MoveResult> results = new List<MoveResult>();
         
-        if (actions.ContainsKey(option) && actions[option] == "P")
+        switch (option)
         {
-            this.Points += 50;
-            final += "P";
-        }
+            case (int)CellType.Wall :
+                results.Add(MoveResult.Blocked);
+                return results;
+            case (int)CellType.SmallFruit:
+                this.Points += 20;
+                results.Add(MoveResult.Moved);
+                break;
+            case (int)CellType.SuperFruit:
+                this.Points += 50;
+                results.Add(MoveResult.Moved);
+                results.Add(MoveResult.AteSuperFruit);
+                break;
+            case (int)CellType.Ghost :
+                Lives -= 1;
+                if (Lives <= 0)
+                {   
+                    results.Add(MoveResult.Died);
+                    return results;
+                }
 
-        if (actions.ContainsKey(option) && actions[option] == "G")
-        {
-          
-            Lives -= 1;
+                if (initialPosition != null)
+                {
+                    this._x = initialPosition.Value.x;
+                    this._y = initialPosition.Value.y;
+                    Console.WriteLine("cambie la posicion");
+                }
 
-            if (Lives <= 0)
-            {
-                return "O";
-            }
+                results.Add(MoveResult.Moved);
+                return results;
+                break;     
         }
-        
         this._x = XFinal;
         this._y = YFinal;
-        return final;
+        return  results;
         
     }
     
-    public string Up(int[,] map, Dictionary<int, string> actions) => BasicMove(map, actions, 0, -1);
-    public string Down(int[,] map, Dictionary<int, string> actions) => BasicMove(map, actions, 0, 1);
-    public string Left(int[,] map, Dictionary<int, string> actions) => BasicMove(map, actions, -1, 0);
-    public string Right(int[,] map, Dictionary<int, string> actions) => BasicMove(map, actions, 1, 0);
+    public List<MoveResult> Up(int[,] map, (int x, int y)? initialPosition) => BasicMove(map, initialPosition, 0, -1);
+    public List<MoveResult> Down(int[,] map, (int x, int y)? initialPosition) => BasicMove(map, initialPosition, 0, 1);
+    public List<MoveResult> Left(int[,] map, (int x, int y)? initialPosition) => BasicMove(map, initialPosition, -1, 0);
+    public List<MoveResult> Right(int[,] map, (int x, int y)? initialPosition) => BasicMove(map, initialPosition, 1, 0);
     
 }

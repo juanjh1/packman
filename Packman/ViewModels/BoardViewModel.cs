@@ -8,6 +8,7 @@ public class BoardViewModel
 {
     private PackmanViewModel _packman;
     
+    
     private List<GosthViewModel>  gostList { set; get; }
     
     private Dictionary<int, string> _actions; 
@@ -42,7 +43,8 @@ public class BoardViewModel
          _packman = packmanController; 
          gostList = gosthController;
          _actions = new Dictionary<int, string>();
-         _board.LinkPackmanMap(_packman);
+         (int x, int y)? initial_position =_board.LinkPackmanMap(_packman);
+         _board.intialPosition = initial_position;
          _board.LinkGhostsToMap(gostList);
          Size =  _board.Size;
     }
